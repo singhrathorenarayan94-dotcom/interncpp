@@ -1,0 +1,14 @@
+build/
+*/build/
+.qtcreator/
+*.pro.user
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+*.lib
+*.ilk
+*.pdb
+Makefile*
+.qmake.stash
