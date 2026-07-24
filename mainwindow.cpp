@@ -5,7 +5,9 @@
 #include <QFile>
 #include <QTextStream>
 #include <QMessageBox>
-
+#include <QProgressDialog>
+#include <QCoreApplication>
+#include <QThread>
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -51,28 +53,44 @@ void MainWindow::on_readButton_clicked()
 
 void MainWindow::on_saveButton_clicked()
 {
-    QString fileName = QFileDialog::getSaveFileName(
+    QString selectedfileName = QFileDialog::getSaveFileName(
         this,
         "Save XML File",
         "",
         "XML Files (*.xml)"
         );
 
-    if (fileName.isEmpty())
+    if (selectedfileName.isEmpty())
         return;
 
-    QFile file(fileName);
+    QFile file(selectedfileName);
 
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
     {
         QMessageBox::warning(this, "Error", "Unable to save file.");
         return;
     }
+    QProgressDialog progress("Saving XML File...", "", 0, 100, this);
+    progress.setWindowTitle("Saving");
+    progress.setCancelButton(nullptr);
+    progress.setMinimumDuration(0);
 
     QTextStream out(&file);
-    out << ui->xmlTextEdit->toPlainText();
+
+    QString data = ui->xmlTextEdit->toPlainText();
+
+    for (int i = 0; i <= 100; i += 10)
+    {
+        progress.setValue(i);
+        QCoreApplication::processEvents();
+        QThread::msleep(30);
+    }
+
+    out << data;
 
     file.close();
+
+    progress.setValue(100);
 
     QMessageBox::information(this, "Success", "File saved successfully.");
 }

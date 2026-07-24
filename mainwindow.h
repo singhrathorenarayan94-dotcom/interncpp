@@ -21,6 +21,13 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
+    // Functions for Unit Testing
+    bool loadXmlFile(const QString &fileName);
+    bool saveXmlFile(const QString &fileName);
+
+    QString getXmlData() const;
+    bool isXmlLoaded() const;
+
 private slots:
     void on_readButton_clicked();
     void on_saveButton_clicked();
