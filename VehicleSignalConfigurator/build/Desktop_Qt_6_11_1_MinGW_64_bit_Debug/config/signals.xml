@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Signals>
+    <Signal>VehicleSpeed</Signal>
+    <Signal>EngineRPM</Signal>
+    <Signal>FuelLevel</Signal>
+    <Signal>CoolantTemperature</Signal>
+    <Signal>BatteryVoltage</Signal>
+    <Signal>GearPosition</Signal>
+</Signals>
