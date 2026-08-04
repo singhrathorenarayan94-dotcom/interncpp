@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Assignment>
+        <Signal>FuelLevel</Signal>
+        <Component>Fuel Gauge</Component>
+    </Assignment>
+    <Assignment>
+        <Signal>BatteryVoltage</Signal>
+        <Component>Fuel Gauge</Component>
+    </Assignment>
+    <Assignment>
+        <Signal>BatteryVoltage</Signal>
+        <Component>Battery Indicator</Component>
+    </Assignment>
+</Configuration>

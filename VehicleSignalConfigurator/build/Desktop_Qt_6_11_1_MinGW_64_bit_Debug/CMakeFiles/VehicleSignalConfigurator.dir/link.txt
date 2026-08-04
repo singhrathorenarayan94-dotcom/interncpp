@@ -1,0 +1,3 @@
+C:\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\VehicleSignalConfigurator.dir/objects.a
+C:\Qt\Tools\mingw1310_64\bin\ar.exe qc CMakeFiles\VehicleSignalConfigurator.dir/objects.a @CMakeFiles\VehicleSignalConfigurator.dir\objects1.rsp
+C:\Qt\Tools\mingw1310_64\bin\g++.exe -g -mwindows -Wl,--whole-archive CMakeFiles\VehicleSignalConfigurator.dir/objects.a -Wl,--no-whole-archive -o VehicleSignalConfigurator.exe -Wl,--out-implib,libVehicleSignalConfigurator.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\VehicleSignalConfigurator.dir\linkLibs.rsp
